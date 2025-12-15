@@ -1,6 +1,6 @@
 export async function register(retry: number = 1): Promise<[string, string]> {
     const id = Math.random().toString(36).substring(2, 15);
-    const name = `${id}-user`;
+    const name = `${id.slice(5)}-user`;
 
     try {
         const res: object = (await fetch("https://marni.cc/api/chat", {

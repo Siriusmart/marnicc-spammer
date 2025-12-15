@@ -4,7 +4,7 @@ import fs from "fs/promises"
 
 const poolSize = 10;
 const requiredCooldown = 6000;
-const delay = 500;
+const delay = 10;
 
 function sleep(ms: number) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -32,7 +32,7 @@ function sleep(ms: number) {
 
             await fs.writeFile("./lyrics.txt", lyrics.slice(1).join("\n"))
 
-            poolSend(lyrics[0], requiredCooldown)
+            await poolSend(lyrics[0], requiredCooldown)
         }
 
         await sleep(delay)

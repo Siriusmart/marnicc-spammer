@@ -35,7 +35,7 @@ export async function poolSend(message: string, cooldown: number): Promise<boole
     }
 
     try {
-        const res = await fetch("http://marni.cc/api/chat", {
+        const res = await (await fetch("http://marni.cc/api/chat", {
             "credentials": "omit",
             "headers": {
                 "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0",
@@ -46,21 +46,22 @@ export async function poolSend(message: string, cooldown: number): Promise<boole
                 "Priority": "u=4"
             },
             "referrer": "http://marni.cc/",
-            "body": JSON.stringify({ userId: poolItem.id, text: message }),
+            "body": JSON.stringify({ userId: poolItem.id, text: message, username: poolItem.username }),
             "method": "POST",
             "mode": "cors"
-        });
+        })).json();
 
-        if ("error" in res) {
-            throw new Error(res.error as string)
+        if ("success" in res && res.success) {
+            console.log(`> ${message}`)
+            poolItem.lastMessage = Date.now()
+            pool.push(poolItem)
+
+            return true;
+        } else {
+            console.error(await res.json())
+            return false
         }
 
-        console.log(`> ${message}`)
-
-        poolItem.lastMessage = Date.now()
-        pool.push(poolItem)
-
-        return true;
     } catch (e) {
         return false;
     }
