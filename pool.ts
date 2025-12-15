@@ -55,6 +55,7 @@ export async function poolSend(message: string, cooldown: number): Promise<boole
             console.log(`> ${message}`)
             poolItem.lastMessage = Date.now()
             pool.push(poolItem)
+            savePool()
 
             return true;
         } else {
